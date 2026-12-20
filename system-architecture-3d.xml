@@ -1,0 +1,365 @@
+<mxfile host="app.diagrams.net" modified="2026-12-20T18:46:00.000Z" agent="Gemini" version="24.0.0" type="device">
+  <diagram id="sys-arch-3d" name="3D System Architecture">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="827" math="0" shadow="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ==================== CLIENTS & EDGE LAYER ==================== -->
+        <!-- Mobile Client -->
+        <mxCell id="mobile" value="Mobile App" style="verticalLabelPosition=bottom;html=1;verticalAlign=top;align=center;strokeColor=#4A5568;fillColor=#EDF2F7;shape=mxgraph.ios7.misc.iphone;shadow=1;fontStyle=1;fontColor=#1A202C;" vertex="1" parent="1">
+          <mxGeometry x="60" y="160" width="40" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- HTTP Cache (Mobile) -->
+        <mxCell id="http_cache_mob" value="HTTP Cache" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.1;darkOpacity2=0.2;size=10;fillColor=#A0AEC0;strokeColor=#4A5568;fontColor=#FFFFFF;fontStyle=1;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="35" y="290" width="90" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- Web Browser Client -->
+        <mxCell id="browser" value="Web Browser" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;size=12;fillColor=#EBF8FF;strokeColor=#3182CE;fontColor=#2B6CB0;fontStyle=1;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="25" y="380" width="110" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- CDN -->
+        <mxCell id="cdn" value="CDN" style="verticalLabelPosition=bottom;html=1;verticalAlign=top;align=center;strokeColor=#2B6CB0;fillColor=#BEE3F8;shape=mxgraph.azure.cdn;shadow=1;fontStyle=1;fontColor=#1A365D;" vertex="1" parent="1">
+          <mxGeometry x="150" y="510" width="75" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== LOAD BALANCER 1 & STATIC/DYNAMIC ==================== -->
+        <!-- LB 1 -->
+        <mxCell id="lb1" value="Load Balancer" style="verticalLabelPosition=bottom;html=1;verticalAlign=top;align=center;strokeColor=#2B6CB0;fillColor=#3182CE;shape=mxgraph.azure.load_balancer;shadow=1;fontStyle=1;fontColor=#1A365D;" vertex="1" parent="1">
+          <mxGeometry x="330" y="388" width="60" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- HTTP Cache (LB1) -->
+        <mxCell id="http_cache_lb" value="HTTP Cache" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.1;darkOpacity2=0.2;size=10;fillColor=#A0AEC0;strokeColor=#4A5568;fontColor=#FFFFFF;fontStyle=1;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="315" y="485" width="90" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- Static Server (3D Cube) -->
+        <mxCell id="static_srv" value="Static" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.1;darkOpacity2=0.2;size=14;fillColor=#718096;strokeColor=#2D3748;fontColor=#FFFFFF;fontStyle=1;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="455" y="250" width="85" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Dynamic Servers (3D Isometric Server Cluster) -->
+        <mxCell id="dynamic_srv1" value="" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.08;darkOpacity2=0.18;size=14;fillColor=#E2E8F0;strokeColor=#4A5568;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="450" y="365" width="55" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="dynamic_srv2" value="Dynamic" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.08;darkOpacity2=0.18;size=14;fillColor=#CBD5E0;strokeColor=#4A5568;fontColor=#1A202C;fontStyle=1;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="480" y="390" width="55" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- Session Cache -->
+        <mxCell id="session_cache" value="Session Cache" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.1;darkOpacity2=0.2;size=12;fillColor=#A0AEC0;strokeColor=#4A5568;fontColor=#FFFFFF;fontStyle=1;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="550" y="520" width="100" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== INTERNAL LB, DISCOVERY & AGGREGATOR ==================== -->
+        <!-- LB 2 (API Gateway / Internal LB) -->
+        <mxCell id="lb2" value="API Gateway / LB" style="verticalLabelPosition=bottom;html=1;verticalAlign=top;align=center;strokeColor=#4A5568;fillColor=#718096;shape=mxgraph.azure.load_balancer;shadow=1;fontStyle=1;fontColor=#2D3748;" vertex="1" parent="1">
+          <mxGeometry x="615" y="388" width="60" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Discovery Service Cluster -->
+        <mxCell id="discovery1" value="" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.08;darkOpacity2=0.18;size=12;fillColor=#E2E8F0;strokeColor=#4A5568;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="720" y="185" width="50" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="discovery2" value="Discovery" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.08;darkOpacity2=0.18;size=12;fillColor=#CBD5E0;strokeColor=#4A5568;fontColor=#1A202C;fontStyle=1;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="745" y="205" width="55" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Aggregator Service Cluster -->
+        <mxCell id="agg1" value="" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.08;darkOpacity2=0.18;size=12;fillColor=#E2E8F0;strokeColor=#4A5568;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="715" y="365" width="50" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="agg2" value="" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.08;darkOpacity2=0.18;size=12;fillColor=#CBD5E0;strokeColor=#4A5568;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="735" y="380" width="50" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="agg3" value="Aggregator&#xa;Service" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.08;darkOpacity2=0.18;size=12;fillColor=#A0AEC0;strokeColor=#2D3748;fontColor=#FFFFFF;fontStyle=1;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="755" y="395" width="60" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== TOP SERVICES (NOTIFICATION & INVENTORY) ==================== -->
+        <!-- Notification Service Cluster -->
+        <mxCell id="notif1" value="" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.08;darkOpacity2=0.18;size=12;fillColor=#E2E8F0;strokeColor=#4A5568;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="780" y="35" width="50" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="notif2" value="Notification" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.08;darkOpacity2=0.18;size=12;fillColor=#CBD5E0;strokeColor=#4A5568;fontColor=#1A202C;fontStyle=1;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="805" y="55" width="65" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Inventory Service Cluster -->
+        <mxCell id="inv1" value="" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.08;darkOpacity2=0.18;size=12;fillColor=#E2E8F0;strokeColor=#4A5568;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="35" width="50" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="inv2" value="Inventory" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.08;darkOpacity2=0.18;size=12;fillColor=#CBD5E0;strokeColor=#4A5568;fontColor=#1A202C;fontStyle=1;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1055" y="55" width="60" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== CORE MICROSERVICES ==================== -->
+        <!-- Order Service Cluster -->
+        <mxCell id="order1" value="" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.08;darkOpacity2=0.18;size=12;fillColor=#E2E8F0;strokeColor=#4A5568;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="920" y="210" width="50" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="order2" value="Order" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.08;darkOpacity2=0.18;size=12;fillColor=#CBD5E0;strokeColor=#4A5568;fontColor=#1A202C;fontStyle=1;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="945" y="230" width="55" height="85" as="geometry" />
+        </mxCell>
+
+        <!-- Order Queue (3D Message Queue Block) -->
+        <mxCell id="order_queue" value="Order&#xa;Queue" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.15;darkOpacity2=0.25;size=14;fillColor=#4A5568;strokeColor=#1A202C;fontColor=#FFFFFF;fontStyle=1;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1055" y="240" width="85" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- Order Processing Worker -->
+        <mxCell id="order_proc" value="Order&#xa;Processing" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.08;darkOpacity2=0.18;size=12;fillColor=#CBD5E0;strokeColor=#4A5568;fontColor=#1A202C;fontStyle=1;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1195" y="230" width="75" height="85" as="geometry" />
+        </mxCell>
+
+        <!-- Catalog Service Cluster -->
+        <mxCell id="cat1" value="" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.08;darkOpacity2=0.18;size=12;fillColor=#E2E8F0;strokeColor=#4A5568;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="920" y="365" width="50" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="cat2" value="Catalog" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.08;darkOpacity2=0.18;size=12;fillColor=#CBD5E0;strokeColor=#4A5568;fontColor=#1A202C;fontStyle=1;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="945" y="385" width="55" height="85" as="geometry" />
+        </mxCell>
+
+        <!-- Object Cache -->
+        <mxCell id="obj_cache" value="Object Cache" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.1;darkOpacity2=0.2;size=12;fillColor=#A0AEC0;strokeColor=#4A5568;fontColor=#FFFFFF;fontStyle=1;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1150" y="455" width="100" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- User Service Cluster -->
+        <mxCell id="user1" value="" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.08;darkOpacity2=0.18;size=12;fillColor=#E2E8F0;strokeColor=#4A5568;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="920" y="515" width="50" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="user2" value="User" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.08;darkOpacity2=0.18;size=12;fillColor=#CBD5E0;strokeColor=#4A5568;fontColor=#1A202C;fontStyle=1;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="945" y="535" width="55" height="85" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== DATABASES (3D SERVER + CYLINDER) ==================== -->
+        <!-- Inventory DB -->
+        <mxCell id="inv_db_srv" value="" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.08;darkOpacity2=0.18;size=12;fillColor=#E2E8F0;strokeColor=#4A5568;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1350" y="40" width="50" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="inv_db" value="Inventory DB" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#718096;strokeColor=#2D3748;fontColor=#FFFFFF;fontStyle=1;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1385" y="65" width="60" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- Order DB -->
+        <mxCell id="order_db_srv" value="" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.08;darkOpacity2=0.18;size=12;fillColor=#E2E8F0;strokeColor=#4A5568;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1350" y="210" width="50" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="order_db" value="Order DB" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#718096;strokeColor=#2D3748;fontColor=#FFFFFF;fontStyle=1;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1385" y="235" width="60" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- Catalog DB -->
+        <mxCell id="cat_db_srv" value="" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.08;darkOpacity2=0.18;size=12;fillColor=#E2E8F0;strokeColor=#4A5568;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1350" y="365" width="50" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="cat_db" value="Catalog DB" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#718096;strokeColor=#2D3748;fontColor=#FFFFFF;fontStyle=1;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1385" y="390" width="60" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- User DB -->
+        <mxCell id="user_db_srv" value="" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.08;darkOpacity2=0.18;size=12;fillColor=#E2E8F0;strokeColor=#4A5568;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1350" y="515" width="50" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="user_db" value="User DB" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#718096;strokeColor=#2D3748;fontColor=#FFFFFF;fontStyle=1;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1385" y="540" width="60" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== CONNECTIONS / EDGES ==================== -->
+        <!-- Mobile -> LB2 (API Gateway) -->
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#718096;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="mobile" target="lb2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="645" y="200" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Notification -> Mobile -->
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#718096;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="notif1" target="mobile">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="80" y="75" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Browser -> LB1 -->
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#718096;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="browser" target="lb1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Browser -> CDN -->
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#718096;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="browser" target="cdn">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="80" y="542" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- CDN -> LB1 -->
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#718096;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="cdn" target="lb1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="275" y="542" />
+              <mxPoint x="275" y="418" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- LB1 -> Static -->
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#718096;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="lb1" target="static_srv">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="360" y="290" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- LB1 -> Dynamic -->
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#718096;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="lb1" target="dynamic_srv1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Dynamic -> Session Cache -->
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#718096;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="dynamic_srv2" target="session_cache">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="508" y="545" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Dynamic -> LB2 -->
+        <mxCell id="e9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#718096;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="dynamic_srv2" target="lb2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- LB2 -> Aggregator -->
+        <mxCell id="e10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#718096;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="lb2" target="agg1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Aggregator -> Discovery -->
+        <mxCell id="e11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#718096;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="agg1" target="discovery1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="680" y="390" />
+              <mxPoint x="680" y="225" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Aggregator -> Order -->
+        <mxCell id="e12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#718096;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="agg3" target="order1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="860" y="425" />
+              <mxPoint x="860" y="252" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Aggregator -> Catalog -->
+        <mxCell id="e13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#718096;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="agg3" target="cat1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Aggregator -> User -->
+        <mxCell id="e14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#718096;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="agg3" target="user1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="860" y="425" />
+              <mxPoint x="860" y="558" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Order -> Notification -->
+        <mxCell id="e15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#718096;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="order1" target="notif2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="945" y="95" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Order -> Inventory -->
+        <mxCell id="e16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#718096;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="order1" target="inv1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="945" y="95" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Inventory -> Inventory DB -->
+        <mxCell id="e17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#718096;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="inv2" target="inv_db_srv">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Order -> Order Queue -->
+        <mxCell id="e18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#718096;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="order2" target="order_queue">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Order Queue -> Order Processing -->
+        <mxCell id="e19" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#718096;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="order_queue" target="order_proc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Order Processing -> Inventory -->
+        <mxCell id="e20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#718096;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="order_proc" target="inv2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1232" y="175" />
+              <mxPoint x="1085" y="175" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Order Processing -> Order DB -->
+        <mxCell id="e21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#718096;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="order_proc" target="order_db_srv">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Catalog -> Catalog DB -->
+        <mxCell id="e22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#718096;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="cat2" target="cat_db_srv">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Catalog -> Object Cache -->
+        <mxCell id="e23" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#718096;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="cat2" target="obj_cache">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1090" y="427" />
+              <mxPoint x="1090" y="480" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- User -> User DB -->
+        <mxCell id="e24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#718096;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="user2" target="user_db_srv">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- User -> Object Cache -->
+        <mxCell id="e25" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#718096;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="user2" target="obj_cache">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1090" y="577" />
+              <mxPoint x="1090" y="480" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
