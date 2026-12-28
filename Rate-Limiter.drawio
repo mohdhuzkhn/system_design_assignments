@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Token Bucket Rate Limiter" id="dvbOx8nq-6KnTzPMvvqe">
-    <mxGraphModel dx="1785" dy="535" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+    <mxGraphModel dx="1067" dy="611" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -17,7 +17,7 @@
           <mxGeometry height="30" width="60" x="207.5" y="446" as="geometry" />
         </mxCell>
         <mxCell id="h6n74qRvEc34phZMD3gb-89" parent="1" style="rounded=1;whiteSpace=wrap;html=1;direction=west;fillColor=none;dashed=1;dashPattern=8 8;roundedPerimeter=1;glass=0;multiple=0;shadow=0;" value="" vertex="1">
-          <mxGeometry height="297.56" width="370" x="-200" y="2.4399999999999977" as="geometry" />
+          <mxGeometry height="297.56" width="370" x="240" y="32.44" as="geometry" />
         </mxCell>
         <mxCell id="h6n74qRvEc34phZMD3gb-92" parent="1" style="verticalLabelPosition=bottom;html=1;verticalAlign=top;strokeWidth=1;align=center;outlineConnect=0;dashed=0;outlineConnect=0;shape=mxgraph.aws3d.file;aspect=fixed;strokeColor=#292929;labelPerimeter=1;" value="" vertex="1">
           <mxGeometry height="70.6" width="30.8" x="207.5" y="364.21999999999997" as="geometry" />
@@ -59,7 +59,7 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="h6n74qRvEc34phZMD3gb-109" parent="1" style="rounded=1;whiteSpace=wrap;html=1;direction=west;fillColor=none;dashed=1;dashPattern=8 8;roundedPerimeter=1;glass=0;multiple=0;shadow=0;" value="" vertex="1">
-          <mxGeometry height="195.16" width="190" x="430" y="380" as="geometry" />
+          <mxGeometry height="195.16" width="190" x="80" y="335.42" as="geometry" />
         </mxCell>
         <mxCell id="h6n74qRvEc34phZMD3gb-112" edge="1" parent="1" source="h6n74qRvEc34phZMD3gb-121" style="edgeStyle=isometricEdgeStyle;endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="h6n74qRvEc34phZMD3gb-114" value="">
           <mxGeometry height="100" relative="1" width="50" x="0.0001" as="geometry">
@@ -78,12 +78,6 @@
         </mxCell>
         <mxCell id="h6n74qRvEc34phZMD3gb-121" parent="1" style="verticalLabelPosition=bottom;html=1;verticalAlign=top;strokeWidth=1;align=center;outlineConnect=0;dashed=0;outlineConnect=0;shape=mxgraph.aws3d.route53;fillColor=#ECECEC;strokeColor=#5E5E5E;aspect=fixed;strokeColor2=#292929;labelPerimeter=1;" value="" vertex="1">
           <mxGeometry height="68.82" width="60" x="510.65" y="94.74" as="geometry" />
-        </mxCell>
-        <mxCell id="h6n74qRvEc34phZMD3gb-132" edge="1" parent="1" style="edgeStyle=isometricEdgeStyle;endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="isometric edge">
-          <mxGeometry height="100" relative="1" width="50" as="geometry">
-            <mxPoint x="500" y="350" as="sourcePoint" />
-            <mxPoint x="550" y="250" as="targetPoint" />
-          </mxGeometry>
         </mxCell>
       </root>
     </mxGraphModel>
